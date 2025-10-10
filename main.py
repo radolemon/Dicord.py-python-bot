@@ -14,15 +14,15 @@ client = discord.Client(intents=intents)
 @client.event
 async def on_ready():
     print(f'> started bot: {client.user}')
-    print(f'> bot version: {toml_data['version']}')
+    print(f'> bot version: {toml_data["version"]}')
     print(f'> discord.py version: {discord.__version__}')
     print('> join server list:')
 
     for guild in client.guilds:
         print(f'    {guild.name} (ID: {guild.id})')
 
-    await client.change_presence(status=discord.Status.dnd, activity=discord.Game(name=toml_data['activity']))
-    print(f'> change activity:\n    {toml_data['activity']}')
+    await client.change_presence(status=discord.Status.dnd, activity=discord.Game(name=toml_data["activity"]))
+    print(f'> change activity:\n    {toml_data["activity"]}')
 
     print('\n< = = = = = = = = = =  l o g  = = = = = = = = = = >')
 
@@ -43,4 +43,4 @@ async def on_message(message):
         print(f'{today} {message.author} mentioned me in {message.guild} ({message.guild.id})')
         await message.reply(f'{today} bot is online')
 
-client.run(toml_data['token'])
+client.run(toml_data["token"])
